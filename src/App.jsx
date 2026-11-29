@@ -1,4 +1,4 @@
-import { Route, Routes, useMatch } from "react-router";
+import { Route, Routes, useLocation, useMatch } from "react-router";
 import Navbar from "./components/Navbar";
 import SignupPage from "./pages/auth/SignupPage";
 import Homepage from "./pages/Homepage";
@@ -6,6 +6,7 @@ import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
+  const { pathname } = useLocation();
   const isSignInPage = useMatch("/sign-in");
   const isSignUpPage = useMatch("/sign-up");
   const showNavbar = !isSignInPage && !isSignUpPage;
@@ -13,7 +14,7 @@ function App() {
   return (
     <div className={showNavbar ? "app-layout" : undefined}>
       {showNavbar && <Navbar />}
-      <div className="app-content">
+      <div key={pathname} className="app-content">
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/sign-up" element={<SignupPage />} />
