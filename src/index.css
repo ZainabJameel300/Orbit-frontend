@@ -1,16 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
 :root {
-  --mahogany: #371B17;
-  --parchment: #EEEDE9;
-  --chestnut: #5A3028;
-  --taupe: #D8D1CB;
-  --ivory: #FAF8F5;
+  --mahogany: #371b17;
+  --parchment: #eeede9;
+  --chestnut: #5a3028;
+  --taupe: #d8d1cb;
+  --ivory: #faf8f5;
 
   --font-primary: 'Inter', sans-serif;
   --font-body: 'DM Sans', sans-serif;
-  --font-heading: 'Playfair Display', serif;
-  --font-brand: 'DM Serif Display', serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-brand: 'DM Serif Display', Georgia, serif;
 }
+
 .error{
     color: red
 }

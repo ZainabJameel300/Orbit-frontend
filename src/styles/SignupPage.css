@@ -1,0 +1,121 @@
+.signup-page {
+  --signup-card-padding: clamp(20px, 5vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+  align-content: start;
+  gap: 24px;
+  box-sizing: border-box;
+  min-height: calc(100svh - 2rem);
+  padding: clamp(32px, 7vw, 76px) 20px 48px;
+  background-color: var(--parchment);
+  color: var(--mahogany);
+  font-family: var(--font-body);
+}
+
+.signup-heading {
+  padding-inline: calc(var(--signup-card-padding) + 1px);
+}
+
+.signup-heading h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+
+.signup-heading p {
+  margin: 8px 0 0;
+  color: var(--chestnut);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.signup-card {
+  display: grid;
+  gap: 18px;
+  padding: var(--signup-card-padding);
+  background-color: var(--ivory);
+  border: 1px solid var(--taupe);
+  border-radius: 16px;
+  box-shadow: 0 10px 32px color-mix(in srgb, var(--mahogany) 7%, transparent);
+}
+
+.signup-name-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.signup-card label {
+  display: block;
+  margin-bottom: 7px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.signup-card input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--taupe);
+  border-radius: 8px;
+  background-color: var(--parchment);
+  color: var(--mahogany);
+  font: inherit;
+}
+
+.signup-page :is(input, button, a):focus-visible {
+  outline: 2px solid var(--chestnut);
+  outline-offset: 3px;
+}
+
+.signup-submit {
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--mahogany);
+  color: var(--ivory);
+  font: 600 0.9375rem var(--font-primary);
+  cursor: pointer;
+}
+
+.signup-submit:hover:not(:disabled) {
+  background-color: var(--chestnut);
+}
+
+.signup-submit:disabled {
+  background-color: var(--taupe);
+  color: var(--mahogany);
+  cursor: not-allowed;
+}
+
+.signup-footer,
+.signup-error {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.signup-footer a {
+  color: var(--chestnut);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.signup-error {
+  padding: 10px 12px;
+  border-left: 3px solid var(--chestnut);
+  border-radius: 4px;
+  background-color: var(--parchment);
+  color: var(--chestnut);
+}
+
+@media (max-width: 480px) {
+  .signup-name-row {
+    grid-template-columns: 1fr;
+  }
+}
