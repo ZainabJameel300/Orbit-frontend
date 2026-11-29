@@ -1,18 +1,123 @@
-.main-container{
-    height: 150px;
+
+.posts-container {
     width: 100%;
+}
+
+
+.main-container {
+    width: 100%;
+    min-height: 150px;
     background-color: var(--ivory);
     border: 1px solid var(--taupe);
-    border-radius: 10px;
-    outline: none;
+    border-radius: 15px;
+    padding: 20px;
+    box-sizing: border-box;
     margin-top: 15px;
 }
+
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
 .avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  background: var(--taupe);
-  color: var(--mahogany);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--taupe);
+    color: var(--mahogany);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+
+.post-author h4 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--mahogany);
+    font-weight: 600;
+}
+
+.post-author span {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #795f54;
+}
+
+
+.post-content {
+    margin-top: 17px;
+    margin-bottom: 14px;
+}
+
+.post-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--mahogany);
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.post-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--mahogany);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.post-action span {
+    font-size: 12px;
+}
+
+.post-action:hover {
+    opacity: 0.7;
+}
+
+.post-action:disabled {
+    cursor: default;
+}
+
+
+.post-action.liked {
+    color: #e05267;
+}
+
+
+.post-action.saved {
+    color: var(--blue);
+}
+
+
+.comments-section {
+    border-top: 1px solid var(--taupe);
+    margin-top: 15px;
+    padding-top: 12px;
+}
+
+.comment-item {
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--mahogany);
+}
+
+.comment-item p {
+    margin: 4px 0;
 }
