@@ -1,23 +1,44 @@
-import { Link } from 'react-router'
-import { useAuth } from '../context/AuthContext'
+import { Link, NavLink } from "react-router";
+import orbitLogo from "../assets/orbitlogo.png";
+import { useAuth } from "../context/AuthContext";
+import "../styles/Navbar.css";
 
 function Navbar() {
-  const { logout, user} = useAuth()
+  const { logout, user } = useAuth();
+
   return (
-    <nav>
-      <Link to='/'>Homepage</Link> 
-      {user 
-      ? 
-      (<>
-      <Link to='/dashboard'>Dashboard</Link>
-      <button onClick={logout}>Sign Out</button>
-      </>) : 
-      (<>
-        <Link to='/sign-up'>Sign Up</Link>
-        <Link to='/sign-in'>Sign In</Link>
-      </>)}
-    </nav>
-  )
+    <aside className="sidebar">
+      <Link className="sidebar-brand" to="/">
+        <img src={orbitLogo} alt="Orbit home" />
+      </Link>
+
+      <nav className="sidebar-links" aria-label="Main navigation">
+        <NavLink to="/" end>Home</NavLink>
+
+        {user ? (
+          <NavLink to="/dashboard">Dashboard</NavLink>
+        ) : (
+          <>
+            <NavLink to="/sign-in">Sign in</NavLink>
+            <NavLink to="/sign-up">Sign up</NavLink>
+          </>
+        )}
+      </nav>
+
+      {user && (
+        <div className="sidebar-account">
+          <span className="sidebar-avatar" aria-hidden="true">
+            {user.username?.charAt(0).toUpperCase() || "O"}
+          </span>
+
+          <div>
+            <strong>{user.username}</strong>
+            <button type="button" onClick={logout}>Sign out</button>
+          </div>
+        </div>
+      )}
+    </aside>
+  );
 }
 
-export default Navbar
+export default Navbar;
