@@ -5,6 +5,33 @@ export async function createPost(postBody) {
     return response.data;
 }
 
+export async function getAllPosts(){
+    const respone = await api.get('/post')
+    return respone.data
+}
+
+export async function getPostById(postId){
+    const respone = await api.get(`/post/${postId}`)
+    return respone.data
+}
+
+export async function getMyPosts(){
+    const respone = await api.get(`/post/my-posts`)
+    return respone.data
+}
+
+export async function UpdatePost(postId){
+    const respone = await api.put(`/post/${postId}`)
+    return respone.data
+}
+
+export async function DeletePost(postId){
+    const respone = await api.delete(`/post/${postId}`)
+    return respone.data
+}
+
+
+//intrest services functions
 export async function getAllInterests() {
     const response = await api.get('/post/intrests');
     return response.data;
