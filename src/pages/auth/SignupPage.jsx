@@ -42,8 +42,10 @@ function Signup() {
 
   return (
     <main className="signup-page">
-      <h1 id="signup-title">Create Account</h1>
-      <p>Start with a few words about yourself</p>
+      <header className="signup-heading">
+        <h1 id="signup-title">Create Account</h1>
+        <p>Start with a few words about yourself</p>
+      </header>
       <form className="signup-card" aria-labelledby="signup-title" onSubmit={handleSubmit}>
         {error && <p className="signup-error" role="alert">{error}</p>}
         <div className="signup-name-row">

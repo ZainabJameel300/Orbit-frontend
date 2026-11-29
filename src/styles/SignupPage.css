@@ -1,4 +1,5 @@
 .signup-page {
+  --signup-card-padding: clamp(20px, 5vw, 36px);
   display: grid;
   grid-template-columns: minmax(0, 520px);
   justify-content: center;
@@ -12,17 +13,28 @@
   font-family: var(--font-body);
 }
 
-.signup-page h1 {
+.signup-heading {
+  padding-inline: calc(var(--signup-card-padding) + 1px);
+}
+
+.signup-heading h1 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.1;
 }
 
+.signup-heading p {
+  margin: 8px 0 0;
+  color: var(--chestnut);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
 .signup-card {
   display: grid;
   gap: 18px;
-  padding: clamp(20px, 5vw, 36px);
+  padding: var(--signup-card-padding);
   background-color: var(--ivory);
   border: 1px solid var(--taupe);
   border-radius: 16px;
