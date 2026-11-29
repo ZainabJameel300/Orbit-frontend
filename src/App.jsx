@@ -8,6 +8,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
   const isSignInPage = useMatch("/sign-in");
   const isSignUpPage = useMatch("/sign-up");
+  //Returns a PathMatch object if the given pattern matches the current URL. This is useful for components that need to know "active" state, e.g. <NavLink>.
   const showNavbar = !isSignInPage && !isSignUpPage;
 
   return (

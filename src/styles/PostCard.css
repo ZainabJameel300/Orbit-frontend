@@ -1,0 +1,18 @@
+.main-container{
+    height: 150px;
+    width: 100%;
+    background-color: var(--ivory);
+    border: 1px solid var(--taupe);
+    border-radius: 10px;
+    outline: none;
+    margin-top: 15px;
+}
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--taupe);
+  color: var(--mahogany);
+}

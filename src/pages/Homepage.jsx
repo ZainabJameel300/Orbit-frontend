@@ -31,6 +31,7 @@ function Homepage() {
             placeholder="Search people, posts, and ideas..."
           />
         </div>
+        
         <PostCard></PostCard>
 
       </section>
