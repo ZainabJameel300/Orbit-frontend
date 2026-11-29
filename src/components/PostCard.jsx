@@ -1,6 +1,8 @@
 import {useState, useEffect} from "react"
 import {Link} from "react-router"
 import { getAllPosts } from "../services/postService"
+import { createBookmark , deleteBookmark } from "../services/bookmarkService";
+import { createLike, deleteLike } from "../services/likeService";
 import { useAuth } from "../context/AuthContext";
 import "../styles/PostCard.css"
 
