@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
-
+import { Link, useNavigate } from "react-router";
+import "../../styles/SigninPage.css";
 import { signIn } from '../../services/authService';
 import { useAuth } from '../../context/AuthContext';
 
@@ -33,37 +33,46 @@ const SignInForm = ({ }) => {
   };
 
   return (
-    <main>
-      <h1>Sign In</h1>
-      <p className='error'>{error}</p>
-      <form autoComplete='off' onSubmit={handleSubmit}>
+    <main className="signin-page">
+      <header className="signin-heading">
+        <h1>Welcome back.</h1>
+        <p>Your conversations are right where you left them.</p>
+      </header>
+
+      <form className="signin-card" onSubmit={handleSubmit}>
+        {error && <p className="signin-error" role="alert">{error}</p>}
+
         <div>
           <label htmlFor="email">Email address</label>
           <input
             type="email"
             id="email"
             name="email"
+            autoComplete="email"
             value={formData.email}
             onChange={handleChange}
             required
           />
         </div>
+
         <div>
-          <label htmlFor='password'>Password:</label>
+          <label htmlFor="password">Password</label>
           <input
-            type='password'
-            autoComplete='off'
-            id='password'
+            type="password"
+            id="password"
+            name="password"
+            autoComplete="current-password"
             value={formData.password}
-            name='password'
             onChange={handleChange}
             required
           />
         </div>
-        <div>
-          <button>Sign In</button>
-          <button onClick={() => navigate('/')}>Cancel</button>
-        </div>
+
+        <button type="submit">Sign in</button>
+
+        <p className="signin-footer">
+          Don’t have an account? <Link to="/sign-up">Sign up</Link>
+        </p>
       </form>
     </main>
   );
