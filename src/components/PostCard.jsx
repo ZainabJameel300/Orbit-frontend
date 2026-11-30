@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import {Link} from "react-router"
+import { useNavigate } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faComment,
@@ -79,7 +79,7 @@ function PostCard() {
   }, [user]);
 
   return (
-    <div className="posts-container" onClick={<Link to={`/post/${postId}`}></Link>}>
+    <div className="posts-container">
       {posts.map((onePost) => (
         <PostItem
           key={onePost._id}
@@ -105,6 +105,7 @@ function PostItem({ onePost, user, isBookmarked }) {
 
   const postId = onePost._id;
   const userId = user?._id || user?.id;
+  const navigate = useNavigate();
 
   // Check whether the logged-in user liked this post
   useEffect(() => {
@@ -196,7 +197,7 @@ function PostItem({ onePost, user, isBookmarked }) {
     .toUpperCase();
 
   return (
-    <div className="main-container">
+    <div className="main-container" onClick={() => navigate(`/post/${postId}`)}>
       {/* Post header */}
       <div className="post-header">
         <div className="avatar">{initials}</div>
@@ -225,7 +226,13 @@ function PostItem({ onePost, user, isBookmarked }) {
       {/* Post actions */}
       <div className="post-actions">
         {/* Comments */}
-        <button className="post-action" onClick={handleComments}>
+        <button
+          className="post-action"
+          onClick={(event) => {
+            event.stopPropagation();
+            handleComments();
+          }}
+        >
           <FontAwesomeIcon icon={faComment} />
           <span>{onePost.commentsCount}</span>
         </button>
@@ -233,7 +240,10 @@ function PostItem({ onePost, user, isBookmarked }) {
         {/* Likes */}
         <button
           className={`post-action ${isLiked ? "liked" : ""}`}
-          onClick={handleLike}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleLike();
+          }}
           disabled={!user}
         >
           <FontAwesomeIcon icon={isLiked ? solidHeart : faHeart} />
@@ -243,7 +253,10 @@ function PostItem({ onePost, user, isBookmarked }) {
         {/* Bookmarks */}
         <button
           className={`post-action ${isSaved ? "saved" : ""}`}
-          onClick={handleBookmark}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleBookmark();
+          }}
           disabled={!user}
         >
           <FontAwesomeIcon icon={isSaved ? solidBookmark : faBookmark} />

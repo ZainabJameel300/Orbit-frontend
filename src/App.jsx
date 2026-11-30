@@ -27,8 +27,8 @@ function App() {
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
+          <Route path="/post/:postId" element={<ProtectedRoute><PostDetails /></ProtectedRoute>} />
         </Routes>
-           <Route path="/post/:postId" element={<ProtectedRoute><PostDetails /></ProtectedRoute>} />
       </div>
     </div>
   );
