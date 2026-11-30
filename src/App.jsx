@@ -4,6 +4,7 @@ import SignupPage from "./pages/auth/SignupPage";
 import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
+import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import InterestsPage from "./pages/InterestPage";
 function App() {
@@ -23,6 +24,7 @@ function App() {
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
         </Routes>
       </div>
     </div>

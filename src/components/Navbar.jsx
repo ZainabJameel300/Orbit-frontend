@@ -23,6 +23,7 @@ function Navbar() {
             <NavLink to="/sign-up">Sign up</NavLink>
           </>
         )}
+        {user?.role === "admin" && <NavLink to="/admin">Admin Dashboard</NavLink>}
       </nav>
 
       {user && (
