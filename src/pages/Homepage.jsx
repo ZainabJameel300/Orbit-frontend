@@ -1,6 +1,9 @@
 import "../styles/HomePage.css"
 import PostCard from "../components/PostCard"
+import CreatePostDialog from "../components/CreatePostDialog"
+import { useState } from "react"
 function Homepage() {
+  const [ isDialogueOpen, setIsDialogueOpen] = useState(false)
   return (
     <main className="HomePage-main">
       <section className="HomePage-content">
@@ -10,9 +13,14 @@ function Homepage() {
             <h3>A considered collection of people and ideas.</h3>
           </div>
 
-          <button className="create-post-button">
+          <button onClick={()=>{setIsDialogueOpen(!isDialogueOpen)}} className="create-post-button">
             Create new post
           </button>
+
+          {isDialogueOpen && (
+    <CreatePostDialog onClose={() => setIsDialogueOpen(false)} />
+)}
+          
         </div>
 
         <div className="HomePage-tabs">

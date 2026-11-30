@@ -121,3 +121,11 @@
 .comment-item p {
     margin: 4px 0;
 }
+.post-image {
+    width: 85%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 12px;
+    display: block;
+}

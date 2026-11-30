@@ -44,6 +44,15 @@
   cursor: pointer;
   white-space: nowrap;
 }
+.create-post-button:hover {
+    background-color: #5A2D25;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.create-post-button:active {
+    transform: scale(0.97);
+    box-shadow: none;
+}
 
 .HomePage-tabs {
   display: flex;
