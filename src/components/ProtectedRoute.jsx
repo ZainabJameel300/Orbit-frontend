@@ -1,7 +1,7 @@
 import { Navigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute({ children, adminOnly = false }) {
     const {loading, user} = useAuth()
 
 
@@ -9,6 +9,10 @@ function ProtectedRoute({ children }) {
 
     if (!user) {
         return <Navigate to="/sign-in" />;
+    }
+
+    if (adminOnly && user.role !== "admin") {
+        return <Navigate to="/dashboard" replace />;
     }
 
 

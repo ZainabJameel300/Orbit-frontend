@@ -1,0 +1,61 @@
+.interests-page {
+  box-sizing: border-box;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  color: var(--mahogany);
+  font-family: var(--font-body);
+}
+
+.interests-page h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+}
+
+.interests-page > p {
+  margin: 0 0 28px;
+  color: var(--chestnut);
+}
+
+.interests-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+}
+
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.interests-page button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--taupe);
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--mahogany);
+  font: inherit;
+  cursor: pointer;
+}
+
+.interests-grid button[aria-pressed="true"],
+.interests-page .interests-continue {
+  background: var(--mahogany);
+  color: var(--ivory);
+}
+
+.interests-page .interests-continue {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.interests-page .interests-continue:disabled {
+  background: var(--taupe);
+  color: var(--mahogany);
+  cursor: not-allowed;
+}

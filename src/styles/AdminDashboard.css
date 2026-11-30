@@ -1,0 +1,73 @@
+.admin-dashboard {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 64px);
+  color: var(--mahogany);
+  font-family: var(--font-body);
+}
+
+.admin-dashboard h1,
+.admin-dashboard h2 {
+  margin: 0 0 20px;
+  font-family: var(--font-heading);
+}
+
+.admin-dashboard h1 {
+  font-size: clamp(1.85rem, 4vw, 3rem);
+}
+
+.admin-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+}
+
+.admin-totals > div,
+.admin-recent {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--taupe);
+  border-radius: 12px;
+  background: var(--ivory);
+}
+
+.admin-totals dt {
+  color: var(--chestnut);
+}
+
+.admin-totals dd {
+  margin: 6px 0 0;
+  font: 700 2rem var(--font-heading);
+}
+
+.admin-table-scroll {
+  overflow-x: auto;
+}
+
+.admin-recent table {
+  width: 100%;
+  min-width: 380px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-recent :is(th, td) {
+  padding: 12px;
+  border-bottom: 1px solid var(--taupe);
+}
+
+.admin-recent th {
+  background: var(--parchment);
+}
+
+.admin-recent time {
+  white-space: nowrap;
+}
+
+.admin-post-preview {
+  display: block;
+  max-width: 48ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
