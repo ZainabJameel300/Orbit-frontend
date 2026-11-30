@@ -21,7 +21,7 @@ function App() {
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/profile/:profileId" element={<Profile />} />
+          <Route path="/profile/:profileId" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         </Routes>
       </div>
     </div>

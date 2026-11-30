@@ -24,3 +24,6 @@ body {
   margin: 0;
   background-color: var(--parchment);
 }
+h1,h3{
+  font-family:var(--font-brand) ;
+}
