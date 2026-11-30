@@ -2,7 +2,9 @@ import "../styles/HomePage.css";
 import PostCard from "../components/PostCard";
 import CreatePostDialog from "../components/CreatePostDialog";
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 function Homepage() {
+  const { user } = useAuth();
   const [isDialogueOpen, setIsDialogueOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("all");
   return (
@@ -31,7 +33,8 @@ function Homepage() {
         <div className="HomePage-tabs">
           <button
             className={`tab-button ${activeTab === "all" ? "active" : ""}`}
-            onClick={() => setActiveTab("all")}
+            onClick={() => setActiveTab("all")
+            }
           >
             All Posts
           </button>
@@ -39,6 +42,7 @@ function Homepage() {
           <button
             className={`tab-button ${activeTab === "for-you" ? "active" : ""}`}
             onClick={() => setActiveTab("for-you")}
+            disabled={!user}
           >
             For You
           </button>
@@ -46,6 +50,7 @@ function Homepage() {
           <button
             className={`tab-button ${activeTab === "following" ? "active" : ""}`}
             onClick={() => setActiveTab("following")}
+            disabled={!user}
           >
             Following
           </button>
