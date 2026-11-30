@@ -10,7 +10,7 @@ import {
   faHeart as solidHeart,
   faBookmark as solidBookmark,
 } from "@fortawesome/free-solid-svg-icons";
-import { getAllPosts } from "../services/postService";
+import { getAllPosts, getForYouPosts, getFollowingsPosts } from "../services/postService";
 import {
   getUserBookmarks,
   createBookmark,
@@ -52,23 +52,33 @@ function getPostTime(createdAt) {
   return `${displayDate} · ${displayTime}`;
 }
 
-function PostCard() {
+function PostCard({ type }) {
   const { user } = useAuth();
 
   const [posts, setPosts] = useState([]);
   const [bookmarkedPosts, setBookmarkedPosts] = useState([]);
 
-  // Get all posts and the user's bookmarks
   useEffect(() => {
     async function loadPosts() {
       try {
-        const response = await getAllPosts();
+        let response;
+
+        if (type === "for-you") {
+          response = await getForYouPosts();
+        } else if (type === "following") {
+          response = await getFollowingsPosts();
+        } else {
+          response = await getAllPosts();
+        }
+
         setPosts(response);
 
         if (user) {
           const bookmarks = await getUserBookmarks();
 
-          setBookmarkedPosts(bookmarks.map((bookmark) => bookmark.post?._id));
+          setBookmarkedPosts(
+            bookmarks.map((bookmark) => bookmark.post?._id)
+          );
         }
       } catch (err) {
         console.log(err);
@@ -76,7 +86,7 @@ function PostCard() {
     }
 
     loadPosts();
-  }, [user]);
+  }, [user, type]);
 
   return (
     <div className="posts-container">
@@ -92,7 +102,7 @@ function PostCard() {
   );
 }
 
-// Display an individual post
+// Display an individual post (this is a component)
 function PostItem({ onePost, user, isBookmarked }) {
   const [isLiked, setIsLiked] = useState(false);
   const [isSaved, setIsSaved] = useState(isBookmarked);

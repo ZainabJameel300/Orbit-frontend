@@ -10,6 +10,16 @@ export async function getAllPosts(){
     return respone.data
 }
 
+export async function getForYouPosts(){
+    const respone = await api.get('/post/for-you')
+    return respone.data
+}
+
+export async function getFollowingsPosts(){
+    const respone = await api.get('/post/following')
+    return respone.data
+}
+
 export async function getPostById(postId){
     const respone = await api.get(`/post/${postId}`)
     return respone.data
