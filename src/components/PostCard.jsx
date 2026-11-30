@@ -200,7 +200,15 @@ function PostItem({ onePost, user, isBookmarked }) {
     <div className="main-container" onClick={() => navigate(`/post/${postId}`)}>
       {/* Post header */}
       <div className="post-header">
-        <div className="avatar">{initials}</div>
+        {onePost.author?.profileImage ? (
+  <img
+    src={onePost.author.profileImage}
+    alt="Profile"
+    className="avatar"
+  />
+) : (
+  <div className="avatar">{initials}</div>
+)}
 
         <div className="post-author">
           <h4>{authorName}</h4>
