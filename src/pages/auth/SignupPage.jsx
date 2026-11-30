@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { signUp } from "../../services/authService";
-import "../../styles/SigninPage.css";
+import { signIn, signUp } from "../../services/authService";
+import { useAuth } from "../../context/AuthContext";
+import "../../styles/SignupPage.css";
 
 function Signup() {
   const navigate = useNavigate();
+  const { setUser } = useAuth();
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     fullName: "",
@@ -26,12 +28,23 @@ function Signup() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (submitting) return;
+
+    setSubmitting(true);
     try {
-      setSubmitting(true)
       await signUp(formData);
-      navigate('/sign-in')
     } catch (err) {
       setError(err.response?.data?.message || "Could not create your account.");
+      setSubmitting(false);
+      return;
+    }
+
+    try {
+      const signedInUser = await signIn({ email, password });
+      setUser(signedInUser);
+      navigate("/interests", { replace: true });
+    } catch {
+      setError("Your account was created. Please use the sign-in link below.");
       setSubmitting(false);
     }
   }
