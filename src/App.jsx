@@ -4,6 +4,7 @@ import SignupPage from "./pages/auth/SignupPage";
 import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
+import PostDetails from "./pages/PostDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
   const isSignInPage = useMatch("/sign-in");
@@ -19,6 +20,7 @@ function App() {
           <Route path="/" element={<Homepage />} />
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
+           <Route path="/post/:postId" element={<ProtectedRoute><PostDetails /></ProtectedRoute>} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         </Routes>
       </div>

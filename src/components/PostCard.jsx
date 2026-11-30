@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import {Link} from "react-router"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faComment,
@@ -78,7 +79,7 @@ function PostCard() {
   }, [user]);
 
   return (
-    <div className="posts-container">
+    <div className="posts-container" onClick={<Link to={`/post/${postId}`}></Link>}>
       {posts.map((onePost) => (
         <PostItem
           key={onePost._id}
