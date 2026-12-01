@@ -232,9 +232,12 @@ h3 {
 
 .following-person {
   display: flex;
+  flex: 1;
   align-items: center;
   min-width: 0;
   gap: 1em;
+  color: inherit;
+  text-decoration: none;
 }
 
 .following-avatar {

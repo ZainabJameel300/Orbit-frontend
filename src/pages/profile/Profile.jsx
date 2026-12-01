@@ -135,8 +135,12 @@ function Profile() {
                         <p className="profile-username">@{profile.username}</p>
                         <p className="profile-bio">{profile.bio}</p>
                         <div className="profile-stats">
-                            <p className="profile-stat">{follwingCount} following</p>
-                            <p className="profile-stat">{follwersCount} followers</p>
+                            <Link to={`/profile/${profileId}/following`} style={{ textDecoration: "none" }}>
+                                <p className="profile-stat">{follwingCount} following</p>
+                            </Link>
+                            <Link to={`/profile/${profileId}/followers`} style={{ textDecoration: "none" }}>
+                                <p className="profile-stat">{follwersCount} followers</p>
+                            </Link>
                         </div>
                     </>
                     : null}

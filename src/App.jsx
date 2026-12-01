@@ -9,6 +9,7 @@ import PostDetails from "./pages/PostDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Profile from "./pages/profile/profile";
 import Follow from "./pages/profile/Follow";
+import Followers from "./pages/profile/Followers";
 
 import InterestsPage from "./pages/InterestPage";
 function App() {
@@ -32,6 +33,7 @@ function App() {
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/profile/:profileId" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/profile/:profileId/following" element={<ProtectedRoute><Follow /></ProtectedRoute>} />
+          <Route path="/profile/:profileId/followers" element={<ProtectedRoute><Followers /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
           <Route path="/post/:postId" element={<ProtectedRoute><PostDetails /></ProtectedRoute>} />
         </Routes>
