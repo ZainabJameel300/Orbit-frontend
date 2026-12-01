@@ -1,57 +1,96 @@
-import { useState, useEffect } from "react"
-import { useParams } from "react-router"
-import { getFollowingCount } from "../../services/profileService"
-
+import { useEffect, useState } from "react"
+import { Link, useParams } from "react-router"
+import { follow, getFollowersCount, getFollowingCount, unfollow } from "../../services/profileService"
+import FollowNavigation from "../../components/FollowNavigation"
 import "../../styles/ProfilePage.css";
 
-function Follow() {
-    const [profile, setprofile] = useState([])
+function FollowingRow({ oneProfile }) {
+    const [isFollowed, setIsFollowed] = useState(true)
+    const [error, setError] = useState("")
+    const followedProfile = oneProfile.following
 
-    const { profileId } = useParams()
-
-    async function loadProfile() {
-        const response = await getFollowingCount(profileId)
-        setprofile(response)
+    async function handleFollow() {
+        try {
+            if (isFollowed) {
+                await unfollow(followedProfile._id)
+            } else {
+                await follow(followedProfile._id)
+            }
+            setIsFollowed(!isFollowed)
+            setError("")
+        } catch (err) {
+            setError(err.response?.data?.message || "Unable to update follow status")
+        }
     }
 
-
-    useEffect(() => {
-        loadProfile()
-    }, [])
-
-
     return (
-        <div style={{ margin: "1em" }}>
-            <div>
-                <h1 style={{ fontFamily: "'DM Serif Display', serif", fontWeight: 400, fontStyle: "normal", fontSize: "38px", lineHeight: "120%", letterSpacing: "0%", color: "#371B17", marginBottom: "-0.8" }}>Messages</h1>
-                <p style={{ fontFamily: "Inter, sans-serif", fontWeight: 400, fontStyle: "normal", fontSize: "12px", lineHeight: "150%", letterSpacing: "0%", color: "#5A3028", margin: "auto" }}>A LITTLE CLOSER, ONE MESSAGE AT A TIME.</p>
-
-                {profile ?
-                    <>
-                        {profile.map((oneProfile) =>
-                            <div className="following-row" key={oneProfile._id}>
-                                <div className="following-person">
-                                    <img
-                                        className="following-avatar"
-                                        src={oneProfile.following.profileImage}
-                                        alt=""
-                                    ></img>
-                                    <div className="following-details">
-                                        <p className="following-name">{oneProfile.following.fullName}</p>
-                                        <p className="following-username">@{oneProfile.following.username}</p>
-                                    </div>
-                                </div>
-                                <button className="following-button">Following</button>
-                            </div>
-                        )}
-                    </>
-                    : null}
-            </div>
-            <div>
-
-            </div>
+        <div className="following-row">
+            <Link
+                className="following-person"
+                to={`/profile/${followedProfile._id}`}
+            >
+                <img
+                    className="following-avatar"
+                    src={followedProfile.profileImage}
+                    alt=""
+                />
+                <div className="following-details">
+                    <p className="following-name">{followedProfile.fullName}</p>
+                    <p className="following-username">@{followedProfile.username}</p>
+                </div>
+            </Link>
+            <button
+                className="button"
+                id={isFollowed ? "follow" : undefined}
+                onClick={handleFollow}
+            >
+                {isFollowed ? "Unfollow" : "Follow"}
+            </button>
+            {error && <p role="alert">{error}</p>}
         </div>
     )
 }
 
-export default Follow    
+function Follow() {
+    const [profiles, setProfiles] = useState([])
+    const [followersCount, setFollowersCount] = useState(0)
+    const [error, setError] = useState("")
+    const { profileId } = useParams()
+
+    useEffect(() => {
+        async function loadProfiles() {
+            try {
+                const [following, followers] = await Promise.all([
+                    getFollowingCount(profileId),
+                    getFollowersCount(profileId)
+                ])
+                setProfiles(following)
+                setFollowersCount(followers.length)
+                setError("")
+            } catch (err) {
+                setError(err.response?.data?.message || "Unable to load profiles")
+            }
+        }
+
+        if (profileId) loadProfiles()
+    }, [profileId])
+
+    return (
+        <>
+            <FollowNavigation
+                profileId={profileId}
+                activeTab="following"
+                followersCount={followersCount}
+                followingCount={profiles.length}
+            />
+            <div style={{ margin: "1em" }}>
+            {error && <p role="alert">{error}</p>}
+            {profiles.map((oneProfile) => (
+                <FollowingRow key={oneProfile._id} oneProfile={oneProfile} />
+            ))}
+            </div>
+        </>
+    )
+}
+
+export default Follow
