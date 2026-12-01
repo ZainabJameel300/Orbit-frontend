@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react"
-import { useNavigate, useParams } from "react-router"
+import { useParams } from "react-router"
 import { getFollowingCount } from "../../services/profileService"
 
-
 import "../../styles/ProfilePage.css";
-import React from 'react'
 
 function Follow() {
     const [profile, setprofile] = useState([])
@@ -31,21 +29,19 @@ function Follow() {
                 {profile ?
                     <>
                         {profile.map((oneProfile) =>
-                            <div key={oneProfile._id}>
-                                <div>
-                                    <div>
-                                        <img src={oneProfile.following.profileImage}></img>
-                                    </div>
-                                    <div>
-                                        <p>{oneProfile.following.fullName}</p>
-                                        <p>{oneProfile.following.username}</p>
-                                        
+                            <div className="following-row" key={oneProfile._id}>
+                                <div className="following-person">
+                                    <img
+                                        className="following-avatar"
+                                        src={oneProfile.following.profileImage}
+                                        alt=""
+                                    ></img>
+                                    <div className="following-details">
+                                        <p className="following-name">{oneProfile.following.fullName}</p>
+                                        <p className="following-username">@{oneProfile.following.username}</p>
                                     </div>
                                 </div>
-                                <div>
-
-                                </div>
-
+                                <button className="following-button">Following</button>
                             </div>
                         )}
                     </>
