@@ -56,11 +56,40 @@
   background: var(--chestnut);
 }
 
+.sidebar-footer {
+  display: grid;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.sidebar-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--taupe);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-theme-toggle:hover {
+  background: var(--chestnut);
+}
+
+.sidebar-theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .sidebar-account {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: auto;
   overflow-wrap: anywhere;
 }
 
