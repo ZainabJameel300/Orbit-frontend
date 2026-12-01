@@ -7,6 +7,8 @@ import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import PostDetails from "./pages/PostDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Profile from "./pages/profile/profile";
+
 import InterestsPage from "./pages/InterestPage";
 function App() {
   const { pathname } = useLocation();
@@ -26,6 +28,7 @@ function App() {
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/profile/:profileId" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
           <Route path="/post/:postId" element={<ProtectedRoute><PostDetails /></ProtectedRoute>} />
         </Routes>

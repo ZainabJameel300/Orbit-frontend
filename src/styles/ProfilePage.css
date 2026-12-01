@@ -1,0 +1,216 @@
+h1,
+h3 {
+    font-family: var(--font-brand);
+}
+
+.profile-page {
+    margin: 2em;
+    background: #faf8f5;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    border-radius: 15px;
+}
+
+.profile-content {
+    margin: 2em;
+}
+
+.profile-actions {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+    flex-direction: row;
+}
+
+.profile-header {
+    height: 13em;
+    display: flex;
+    position: relative;
+    width: 100%;
+    flex-direction: column;
+}
+
+.header-img {
+    width: 100%;
+    height: 70%;
+    margin-bottom: 0.5em;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.profile-image {
+    width: 7em;
+    height: 7em;
+    position: absolute;
+    bottom: -0.5em;
+    left: 0;
+    margin-left: 1em;
+    background-color: #faf8f5;
+    border: 3px solid #faf8f5;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+.profile-name {
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 120%;
+    letter-spacing: 0%;
+}
+
+.profile-username,
+.profile-bio,
+.profile-stat {
+    color: #371b17;
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 150%;
+    letter-spacing: 0%;
+}
+
+.profile-bio {
+    max-width: 30em;
+    font-size: 14px;
+    text-align: left;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 1.5em;
+}
+
+.profile-stat {
+    font-weight: 600;
+}
+
+.button {
+    background-color: var(--mahogany);
+    color: var(--ivory);
+    border: none;
+    border-radius: 500px;
+    padding: 18px 26px;
+    font-family: inherit;
+    font-size: 16px;
+    min-width: 9em;
+    cursor: pointer;
+    white-space: nowrap;
+    margin-right: 1em;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+#follow {
+  background-color: var(--taupe);
+  color: var(--mahogany);
+}
+
+.button:hover {
+    background-color: #5a2d25;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.button:active {
+    transform: scale(0.97);
+    box-shadow: none;
+}
+
+.edit-card {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 6vw, 36px);
+  background-color: var(--ivory);
+  border: 1px solid var(--taupe);
+  border-radius: 12px;
+  box-sizing: border-box;
+  width: min(35rem, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.edit-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background-color: rgba(30, 20, 17, 0.55);
+}
+
+.edit-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.edit-card-header h2 {
+  margin: 0;
+  color: var(--mahogany);
+  font-family: var(--font-brand);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.edit-card label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.edit-card input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--taupe);
+  border-radius: 8px;
+  background-color: var(--ivory);
+  color: var(--mahogany);
+  font: inherit;
+  margin-bottom: 2em;
+}
+
+.edit-card button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--mahogany);
+  color: var(--ivory);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.edit-card button:hover {
+  background-color: var(--chestnut);
+}
+
+.edit-card .edit-card-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid var(--taupe);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--mahogany);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.edit-card .edit-card-close:hover {
+  background-color: var(--parchment);
+}
+
+.edit-card :is(input, button, a):focus-visible {
+  outline: 2px solid var(--chestnut);
+  outline-offset: 3px;
+}
+
+#follow {
+  
+}
