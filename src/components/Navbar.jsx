@@ -28,9 +28,9 @@ function Navbar() {
 
       {user && (
         <div className="sidebar-account">
-          <span className="sidebar-avatar" aria-hidden="true">
+          <Link className="sidebar-avatar" to={`/profile/${user._id}`} aria-label="View profile">
             {user.username?.charAt(0).toUpperCase() || "O"}
-          </span>
+          </Link>
 
           <div>
             <strong>{user.username}</strong>
