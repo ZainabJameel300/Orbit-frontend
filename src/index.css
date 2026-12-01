@@ -50,3 +50,68 @@ h1,h3{
   }
 }
 
+:root[data-theme="dark"] {
+  --dark-page: #1d1614;
+  --dark-sidebar: #17110f;
+  --dark-surface: #2b201d;
+  --dark-border: #44322d;
+  --dark-text: #faf1e9;
+  --dark-muted: #c5b2a6;
+  --dark-active: #714238;
+  --dark-accent: #eabda9;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .HomePage-main {
+  background-color: var(--dark-page);
+}
+
+:root[data-theme="dark"] :is(.sidebar, .HomePage-main) {
+  color-scheme: dark;
+  color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .sidebar {
+  background-color: var(--dark-sidebar);
+}
+
+:root[data-theme="dark"] .sidebar-links a:is(:hover, [aria-current="page"]),
+:root[data-theme="dark"] .sidebar-theme-toggle:is(:hover, [aria-pressed="true"]) {
+  background-color: var(--dark-active);
+}
+
+:root[data-theme="dark"] .HomePage-main :is(.main-container, .WhoToFollow, .HomePage-search input) {
+  background-color: var(--dark-surface);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .HomePage-main :is(.post-author h4, .post-content p, .tab-button, .comment-item) {
+  color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .HomePage-main :is(.post-author span, .post-action:not(.liked, .saved)),
+:root[data-theme="dark"] .HomePage-search input::placeholder {
+  color: var(--dark-muted);
+}
+
+:root[data-theme="dark"] .HomePage-search input:focus {
+  border-color: var(--dark-accent);
+}
+
+:root[data-theme="dark"] .HomePage-tabs {
+  border-color: var(--dark-border);
+}
+
+:root[data-theme="dark"] :is(.create-post-button, .tab-button.active::after) {
+  background-color: var(--dark-accent);
+}
+
+:root[data-theme="dark"] .create-post-button {
+  color: var(--dark-page);
+}
+
+:root[data-theme="dark"] .create-post-button:hover {
+  background-color: var(--dark-text);
+}
+
