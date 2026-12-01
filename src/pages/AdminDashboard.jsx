@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import api from "../services/api";
 import "../styles/AdminDashboard.css";
+import AdminTotalsChart from "../components/AdminTotalChart";
 
 const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium" });
 
@@ -49,6 +50,11 @@ function AdminDashboard() {
               <dd>{dashboard.totals.interests.toLocaleString()}</dd>
             </div>
           </dl>
+
+          <section className="admin-recent" aria-labelledby="admin-chart-heading">
+            <h2 id="admin-chart-heading">Platform totals</h2>
+            <AdminTotalsChart {...dashboard.totals} />
+          </section>
 
           <section className="admin-recent" aria-labelledby="admin-recent-heading">
             <h2 id="admin-recent-heading">Recent Posts</h2>
