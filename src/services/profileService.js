@@ -8,13 +8,11 @@ export async function getProfileById(profileId) {
 export async function getFollowingCount(profileId) {
     const response = await api.get(`/profile/${profileId}/following`)
     return response.data
-
 }   
 
 export async function getFollowersCount(profileId) {
     const response = await api.get(`/profile/${profileId}/followers`)
     return response.data
-
 }   
 
 export async function updateProfile(profileId, profileBody) {

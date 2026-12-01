@@ -214,3 +214,69 @@ h3 {
 #follow {
   
 }
+
+.following-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 7em;
+  margin-top: 1.25em;
+  padding: 0.75em 1.25em;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #eee7df;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(55, 27, 23, 0.04);
+}
+
+.following-person {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 1em;
+}
+
+.following-avatar {
+  width: 5.25em;
+  height: 5.25em;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.following-details {
+  min-width: 0;
+}
+
+.following-name,
+.following-username {
+  margin: 0;
+  color: #371b17;
+  font-family: Inter, sans-serif;
+}
+
+.following-name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.following-username {
+  margin-top: 0.15em;
+  color: #7a6863;
+  font-size: 15px;
+}
+
+.following-button {
+  min-width: 6.5em;
+  padding: 0.55em 1em;
+  border: 1px solid #d8cfc7;
+  border-radius: 999px;
+  background: #faf8f5;
+  color: #371b17;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
