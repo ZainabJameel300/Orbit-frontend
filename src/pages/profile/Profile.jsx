@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useNavigate, useParams } from "react-router"
-import { updateProfile, getFollowersCount, getFollowingCount, getProfileById } from "../../services/profileService"
+import { updateProfile, getFollowersCount, getFollowingCount, getProfileById, follow, unfollow } from "../../services/profileService"
 import "../../styles/ProfilePage.css";
 import { useAuth } from "../../context/AuthContext"
 import { Link } from "react-router";
@@ -15,14 +15,18 @@ function Profile() {
     const [follwers, setfollwers] = useState(0)
     const [error, setError] = useState('');
     const [formToggled, setFormToggled] = useState(false)
+    const [isFollowed, setIsFollowed] = useState(false)
+    const [follwingCount, setfollwingCount] = useState(null)
+    const [follwersCount, setfollwersCount] = useState(null)
+
     const [formData, setFormData] = useState({
         fullName: '',
         bio: '',
         profileImage: '',
         coverImage: '',
         interests: []
-
     });
+
     const { user } = useAuth()
 
     function handleChange(event) {
@@ -43,10 +47,33 @@ function Profile() {
         }
     }
 
+    async function handleFollow() {
+        if (!isFollowed) {
+            const responce = await follow(profileId)
+            setIsFollowed(true)
+        }
+        else {
+            const responce = await unfollow(profileId)
+            setIsFollowed(false)
+        }
+        const follw = await getFollowingCount(profileId)
+        const follwer = await getFollowersCount(profileId)
+
+        setfollwingCount(follw.length)
+        setfollwersCount(follwer.length)
+    }
+
+
+
     const { profileId } = useParams()
 
     async function loadProfile() {
         const response = await getProfileById(profileId)
+        if (!response) {
+            setError('Profile not found.')
+            return
+        }
+
         const follw = await getFollowingCount(profileId)
         const follwer = await getFollowersCount(profileId)
         setProfile(response)
@@ -56,10 +83,14 @@ function Profile() {
             bio: response.bio ?? '',
             profileImage: response.profileImage ?? '',
             coverImage: response.coverImage ?? '',
-
         }))
         setfollwing(follw)
         setfollwers(follwer)
+        setfollwingCount(follw.length)
+        setfollwersCount(follwer.length)
+        setIsFollowed(follwer.some(follow =>
+            follow.user === user?._id && follow.following === profileId
+        ))
     }
 
 
@@ -70,6 +101,7 @@ function Profile() {
     return (
         <div className="profile-page">
             <div className="profile-content">
+                {!profile && error && <p role="alert">{error}</p>}
                 {profile ?
                     <>
                         <div className="profile-header">
@@ -79,14 +111,20 @@ function Profile() {
                                 {user?._id === profileId && (
                                     <button className="button" onClick={() => { setFormToggled(!formToggled) }}>Edit Profile</button>
                                 )}
+                                {!isFollowed && user?._id !== profileId && (
+                                    <button className="button" onClick={() => handleFollow()}>Follow</button>
+                                )}
+                                {isFollowed && user?._id !== profileId && (
+                                    <button className="button" id="follow" onClick={() => handleFollow()}>UnFollow</button>
+                                )}
                             </div>
                         </div>
                         <h1 className="profile-name">{profile.fullName}</h1>
                         <p className="profile-username">@{profile.username}</p>
                         <p className="profile-bio">{profile.bio}</p>
                         <div className="profile-stats">
-                            <p className="profile-stat">{follwing.length} following</p>
-                            <p className="profile-stat">{follwers.length} followers</p>
+                            <p className="profile-stat">{follwingCount} following</p>
+                            <p className="profile-stat">{follwersCount} followers</p>
                         </div>
                     </>
                     : null}
@@ -168,9 +206,6 @@ function Profile() {
                     </form>
                 </div>
                 : null}
-
-
-
         </div>
     )
 }
