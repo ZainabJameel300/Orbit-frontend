@@ -8,6 +8,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import PostDetails from "./pages/PostDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Profile from "./pages/profile/profile";
+import Follow from "./pages/profile/Follow";
 
 import InterestsPage from "./pages/InterestPage";
 function App() {
@@ -18,17 +19,19 @@ function App() {
   //Returns a PathMatch object if the given pattern matches the current URL. This is useful for components that need to know "active" state, e.g. <NavLink>.
   const showNavbar = !isSignInPage && !isSignUpPage && !isInterestPage;
 
+
   return (
     <div className={showNavbar ? "app-layout" : undefined}>
       {showNavbar && <Navbar />}
       <div key={pathname} className="app-content">
         <Routes>
-          <Route path="/interests" element={<ProtectedRoute><InterestsPage /></ProtectedRoute>}/>
+          <Route path="/interests" element={<ProtectedRoute><InterestsPage /></ProtectedRoute>} />
           <Route path="/" element={<Homepage />} />
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/profile/:profileId" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/profile/:profileId/following" element={<ProtectedRoute><Follow /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
           <Route path="/post/:postId" element={<ProtectedRoute><PostDetails /></ProtectedRoute>} />
         </Routes>
