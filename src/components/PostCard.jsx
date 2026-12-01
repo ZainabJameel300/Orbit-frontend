@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faComment,
@@ -102,12 +103,15 @@ function PostCard({ type }) {
   );
 }
 
-// Display an individual post (this is a component)
+// Display an individual post (this is a component kinda a componenet inside a component type thing)
 function PostItem({ onePost, user, isBookmarked }) {
+  //controls the appearance of the liked post
   const [isLiked, setIsLiked] = useState(false);
+  //this gets if the user has this post bookmarked or not 
   const [isSaved, setIsSaved] = useState(isBookmarked);
-
+  //this sets the number of likes each post has (saved in each post object as likesCount)
   const [likes, setLikes] = useState(onePost.likesCount);
+  //this sets the number of bookmarks each post has (saved in each post object as bookmarksCount)
   const [bookmarks, setBookmarks] = useState(onePost.bookmarksCount);
   const [comments, setComments] = useState([]);
 
@@ -123,24 +127,23 @@ function PostItem({ onePost, user, isBookmarked }) {
   }, [isBookmarked]);
 
   useEffect(() => {
-    async function loadLikes() {
-      try {
-        const response = await getPostLikes(postId);
+  async function loadLikes() {
+    try {
+      const response = await getPostLikes(postId);
 
-        setIsLiked(
-          response.some(
-            (like) => String(like.user?._id || like.user) === String(userId),
-          ),
-        );
-      } catch (err) {
-        console.log(err);
-      }
-    }
+      const likedUserIds = response.map((like) => like.user._id);
 
-    if (userId) {
-      loadLikes();
+      setIsLiked(likedUserIds.includes(userId));
+
+    } catch (err) {
+      console.log(err);
     }
-  }, [postId, userId]);
+  }
+
+  if (userId) {
+    loadLikes();
+  }
+}, [postId, userId]);
 
   // Like or unlike a post
   async function handleLike() {
@@ -210,6 +213,13 @@ function PostItem({ onePost, user, isBookmarked }) {
     <div className="main-container" onClick={() => navigate(`/post/${postId}`)}>
       {/* Post header */}
       <div className="post-header">
+
+        <Link
+        to={`/profile/${onePost.author._id}`}
+        className="suggested-profile-person"
+        onClick={(event) => event.stopPropagation()}
+      > 
+        
         {onePost.author?.profileImage ? (
   <img
     src={onePost.author.profileImage}
@@ -218,7 +228,7 @@ function PostItem({ onePost, user, isBookmarked }) {
   />
 ) : (
   <div className="avatar">{initials}</div>
-)}
+)} 
 
         <div className="post-author">
           <h4>{authorName}</h4>
@@ -229,6 +239,7 @@ function PostItem({ onePost, user, isBookmarked }) {
             {getPostTime(onePost.createdAt)}
           </span>
         </div>
+      </Link>
       </div>
 
       {/* Post content */}

@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { getAllProfiles } from "../services/postService";
 import { getFollowingCount } from "../services/profileService";
-import { follow, unfollow } from "../services/profileService";
+import SuggestedProfile from "../components/SuggestedProfile";
 
 function Homepage() {
   const { user } = useAuth();
@@ -34,7 +34,7 @@ function Homepage() {
 
     const randomProfiles = [];
 
-    while (randomProfiles.length < 3 && filteredProfiles.length > 0) {
+    while (randomProfiles.length < 5 && filteredProfiles.length > 0) {
       const randomIndex = Math.floor(
         Math.random() * filteredProfiles.length
       );
@@ -104,25 +104,22 @@ function Homepage() {
         <PostCard type={activeTab}></PostCard>
       </section>
 
-      {user && (
+{user && (
   <div className="WhoToFollow">
     <h2>Who to follow</h2>
 
     {profile.map((account) => (
-      <div className="suggested-profile" key={account._id}>
-        <img
-          src={account.profileImage}
-          alt={account.username}
-        />
-
-        <div>
-          <h4>{account.fullName}</h4>
-          <p>@{account.username}</p>
-        </div>
-
-        <button>Follow</button>
-      </div>
+      <SuggestedProfile
+        key={`${user._id}-${account._id}`}
+        account={account}
+      />
     ))}
+
+    {profile.length === 0 && (
+      <p className="no-suggestions">
+        No suggested accounts at the moment.
+      </p>
+    )}
   </div>
 )}
     </main>

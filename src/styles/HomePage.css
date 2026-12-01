@@ -111,16 +111,16 @@
 
 .WhoToFollow {
   align-self: start;
-  min-height: 168px;
+  min-width: 0;
   box-sizing: border-box;
-  padding: 16px;
+  padding: 20px;
   background-color: var(--ivory);
   border: 1px solid var(--taupe);
   border-radius: 10px;
 }
 
 .WhoToFollow h2 {
-  margin: 0;
+  margin: 0 0 8px;
   font-family: var(--font-heading);
   font-size: 18px;
 }
