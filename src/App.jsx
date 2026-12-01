@@ -7,7 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import PostDetails from "./pages/PostDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Profile from "./pages/profile/profile";
+import Profile from "./pages/profile/Profile";
 import Follow from "./pages/profile/Follow";
 
 import InterestsPage from "./pages/InterestPage";

@@ -16,7 +16,7 @@ function Navbar() {
         <NavLink to="/" end>Home</NavLink>
 
         {user ? (
-          <NavLink to="/dashboard">Dashboard</NavLink>
+          <NavLink to={`/profile/${user._id}`} end>Profile</NavLink>
         ) : (
           <>
             <NavLink to="/sign-in">Sign in</NavLink>
