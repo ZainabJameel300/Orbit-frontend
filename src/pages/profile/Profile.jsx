@@ -48,19 +48,27 @@ function Profile() {
     }
 
     async function handleFollow() {
-        if (!isFollowed) {
-            const responce = await follow(profileId)
-            setIsFollowed(true)
-        }
-        else {
-            const responce = await unfollow(profileId)
-            setIsFollowed(false)
-        }
-        const follw = await getFollowingCount(profileId)
-        const follwer = await getFollowersCount(profileId)
+        try {
+            if (!isFollowed) {
+                await follow(profileId)
+                setIsFollowed(true)
+            }
+            else {
+                await unfollow(profileId)
+                setIsFollowed(false)
+            }
 
-        setfollwingCount(follw.length)
-        setfollwersCount(follwer.length)
+            const [follw, follwer] = await Promise.all([
+                getFollowingCount(profileId),
+                getFollowersCount(profileId)
+            ])
+
+            setfollwingCount(follw.length)
+            setfollwersCount(follwer.length)
+            setError('')
+        } catch (err) {
+            setError(err.response?.data?.message || 'Unable to update follow status')
+        }
     }
 
 
@@ -88,15 +96,18 @@ function Profile() {
         setfollwers(follwer)
         setfollwingCount(follw.length)
         setfollwersCount(follwer.length)
-        setIsFollowed(follwer.some(follow =>
-            follow.user === user?._id && follow.following === profileId
-        ))
+        setIsFollowed(follwer.some((followRecord) => {
+            const followerId = followRecord.user?._id ?? followRecord.user
+            const followingId = followRecord.following?._id ?? followRecord.following
+            return String(followerId) === String(user?._id) &&
+                String(followingId) === String(profileId)
+        }))
     }
 
 
     useEffect(() => {
         loadProfile()
-    }, [])
+    }, [profileId, user?._id])
 
     return (
         <div className="profile-page">
@@ -104,6 +115,7 @@ function Profile() {
                 {!profile && error && <p role="alert">{error}</p>}
                 {profile ?
                     <>
+                        {error && <p role="alert">{error}</p>}
                         <div className="profile-header">
                             <img className="header-img" src={profile.coverImage} alt="" />
                             <div className="profile-actions">
