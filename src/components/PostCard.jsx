@@ -114,7 +114,7 @@ function PostItem({ onePost, user, isBookmarked }) {
   const [showComments, setShowComments] = useState(false);
 
   const postId = onePost._id;
-  const userId = user?._id || user?.id;
+  const userId = user?._id;
   const navigate = useNavigate();
 
   // Check whether the logged-in user liked this post

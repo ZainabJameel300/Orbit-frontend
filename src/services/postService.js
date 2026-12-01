@@ -40,6 +40,11 @@ export async function DeletePost(postId){
     return respone.data
 }
 
+export async function getAllProfiles(){
+    const respone = await api.get('/profile')
+    return respone.data
+}
+
 
 //intrest services functions
 export async function getAllInterests() {
