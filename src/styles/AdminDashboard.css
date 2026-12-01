@@ -35,6 +35,10 @@
   color: var(--chestnut);
 }
 
+.admin-recent + .admin-recent {
+  margin-top: 24px;
+}
+
 .admin-totals dd {
   margin: 6px 0 0;
   font: 700 2rem var(--font-heading);
