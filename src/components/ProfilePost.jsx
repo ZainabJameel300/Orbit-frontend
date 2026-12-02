@@ -4,11 +4,13 @@ import { Link } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { SkeletonWrapper } from "react-skeletonify";
 import "react-skeletonify/dist/index.css";
+import EditPostDialog from "./EditPostDialog";
 import {
   faComment,
   faHeart,
   faBookmark,
 } from "@fortawesome/free-regular-svg-icons";
+import { faPenToSquare, faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import {
   faHeart as solidHeart,
   faBookmark as solidBookmark,
@@ -24,6 +26,7 @@ import { getPostComments } from "../services/commentService";
 import { useAuth } from "../context/AuthContext";
 import ProfileEmptyState from "./ProfileEmptyState";
 import "../styles/PostCard.css";
+import { DeletePost } from "../services/postService";
 
 // function to convert the date
 function getPostTime(createdAt) {
@@ -110,6 +113,7 @@ function ProfilePost() {
     if (profileId) loadPosts();
   }, [profileId, user]);
 
+
   return (
   <SkeletonWrapper loading={isLoading}>
     <div className="posts-container">
@@ -136,13 +140,11 @@ function ProfilePost() {
 
 // Display an individual post (this is a component kinda a componenet inside a component type thing)
 function PostItem({ onePost, user, isBookmarked }) {
-  //controls the appearance of the liked post
+
+  const [isEditOpen, setIsEditOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
-  //this gets if the user has this post bookmarked or not 
   const [isSaved, setIsSaved] = useState(isBookmarked);
-  //this sets the number of likes each post has (saved in each post object as likesCount)
   const [likes, setLikes] = useState(onePost.likesCount);
-  //this sets the number of bookmarks each post has (saved in each post object as bookmarksCount)
   const [bookmarks, setBookmarks] = useState(onePost.bookmarksCount);
   const [comments, setComments] = useState([]);
 
@@ -240,11 +242,20 @@ function PostItem({ onePost, user, isBookmarked }) {
     .join("")
     .toUpperCase();
 
+    async function handleDeletePost() {
+    try {
+        await DeletePost(postId);
+        window.location.reload();
+    } catch (err) {
+        console.log(err);
+    }
+}
+
   return (
     <div
       className="main-container"
       style={{ maxWidth: "70%" }}
-      onClick={() => navigate(`/post/${postId}`)}
+       onClick={() => navigate(`/post/${postId}`)}
     >
       {/* Post header */}
       <div className="post-header">
@@ -343,8 +354,44 @@ function PostItem({ onePost, user, isBookmarked }) {
           )}
         </div>
       )}
+      <div className="edit-and-delete">
+    {user && user._id === onePost.author._id ? (
+        <>
+            <button
+                type="button"
+                onClick={(event) => {
+                    event.stopPropagation();
+                    setIsEditOpen(true);
+                }}
+            >
+                <FontAwesomeIcon icon={faPenToSquare} />
+            </button>
+
+            <button
+                type="button"
+                onClick={(event) => {
+                    event.stopPropagation();
+                    handleDeletePost();
+                }}
+            >
+                <FontAwesomeIcon icon={faTrashCan} />
+            </button>
+        </>
+    ) : null}
+</div>
+
+{isEditOpen && (
+    <div onClick={(event) => event.stopPropagation()}>
+        <EditPostDialog
+            postId={postId}
+            onClose={() => setIsEditOpen(false)}
+        />
+    </div>
+)}
     </div>
   );
+
+  
 }
 
 export default ProfilePost;

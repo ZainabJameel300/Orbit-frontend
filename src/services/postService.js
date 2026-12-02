@@ -5,18 +5,18 @@ export async function createPost(postBody) {
     return response.data;
 }
 
-export async function getAllPosts(){
-    const respone = await api.get('/post')
+export async function getAllPosts(search = ""){
+    const respone = await api.get('/post',{params:{content:search}})
     return respone.data
 }
 
-export async function getForYouPosts(){
-    const respone = await api.get('/post/for-you')
+export async function getForYouPosts(search = ""){
+    const respone = await api.get('/post/for-you',{params:{content:search}})
     return respone.data
 }
 
-export async function getFollowingsPosts(){
-    const respone = await api.get('/post/following')
+export async function getFollowingsPosts(search = ""){
+    const respone = await api.get('/post/following',{params:{content:search}})
     return respone.data
 }
 

@@ -75,7 +75,7 @@ const dummyPosts = [
   { ...dummyPost, _id: "dummy-3" },
 ]; 
 
-function PostCard({ type }) {
+function PostCard({ type, search }) {
   const { user } = useAuth();
 
   const [posts, setPosts] = useState([]);
@@ -89,11 +89,11 @@ function PostCard({ type }) {
         let response;
 
         if (type === "for-you") {
-          response = await getForYouPosts();
+          response = await getForYouPosts(search);
         } else if (type === "following") {
-          response = await getFollowingsPosts();
+          response = await getFollowingsPosts(search);
         } else {
-          response = await getAllPosts();
+          response = await getAllPosts(search);
         }
 
         setPosts(response);
@@ -112,7 +112,7 @@ function PostCard({ type }) {
     }
 
     loadPosts();
-  }, [user, type]);
+  }, [user, type,search]);
 
   return (
   <SkeletonWrapper loading={isLoading}>
