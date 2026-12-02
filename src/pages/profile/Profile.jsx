@@ -5,7 +5,7 @@ import "../../styles/ProfilePage.css";
 import { useAuth } from "../../context/AuthContext"
 import { Link } from "react-router";
 import ProfileLikes from "../../components/ProfileLikes";
-import ProfilePost from "../../components/profilePost";
+import ProfilePost from "../../components/ProfilePost";
 import ProfileBookMark from "../../components/ProfileBookMark";
 import ProfileContentNavigation from "../../components/ProfileContentNavigation";
 
