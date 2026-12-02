@@ -251,7 +251,11 @@ function PostItem({ onePost, user, isBookmarked, onUnbookmark }) {
     .toUpperCase();
 
   return (
-    <div className="main-container" onClick={() => navigate(`/post/${postId}`)}>
+    <div
+      className="main-container"
+      style={{ maxWidth: "70%" }}
+      onClick={() => navigate(`/post/${postId}`)}
+    >
       {/* Post header */}
       <div className="post-header">
 
