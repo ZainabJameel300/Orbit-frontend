@@ -25,7 +25,7 @@ function AdminDashboard() {
   }, []);
 
   if (error === 401) return <Navigate to="/sign-in" replace />;
-  if (error === 403) return <Navigate to="/dashboard" replace />;
+  if (error === 403) return <Navigate to="/" replace />;
 
   return (
     <main className="admin-dashboard">
