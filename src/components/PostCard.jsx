@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { Link } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { SkeletonWrapper } from "react-skeletonify";
+import "react-skeletonify/dist/index.css";
 import {
   faComment,
   faHeart,
@@ -53,15 +55,37 @@ function getPostTime(createdAt) {
   return `${displayDate} · ${displayTime}`;
 }
 
+//this is a dummy post , because for the skeleton loader it needs some data at the begining and the post are set to an empty array at the beginign 
+const dummyPost = {
+  author: {
+    _id: "dummy-user",
+    fullName: "Example User",
+    username: "exampleuser",
+  },
+  content: "This is a placeholder for the post content while loading.",
+  createdAt: new Date(),
+  likesCount: 0,
+  bookmarksCount: 0,
+  commentsCount: 0,
+};
+
+const dummyPosts = [
+  { ...dummyPost, _id: "dummy-1" },
+  { ...dummyPost, _id: "dummy-2" },
+  { ...dummyPost, _id: "dummy-3" },
+]; 
+
 function PostCard({ type }) {
   const { user } = useAuth();
 
   const [posts, setPosts] = useState([]);
   const [bookmarkedPosts, setBookmarkedPosts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function loadPosts() {
       try {
+        setIsLoading(true);
         let response;
 
         if (type === "for-you") {
@@ -84,23 +108,26 @@ function PostCard({ type }) {
       } catch (err) {
         console.log(err);
       }
+      setIsLoading(false);
     }
 
     loadPosts();
   }, [user, type]);
 
   return (
+  <SkeletonWrapper loading={isLoading}>
     <div className="posts-container">
-      {posts.map((onePost) => (
+      {(isLoading ? dummyPosts : posts).map((onePost) => (
         <PostItem
           key={onePost._id}
           onePost={onePost}
-          user={user}
+          user={isLoading ? null : user}
           isBookmarked={bookmarkedPosts.includes(onePost._id)}
         />
       ))}
     </div>
-  );
+  </SkeletonWrapper>
+);
 }
 
 // Display an individual post (this is a component kinda a componenet inside a component type thing)

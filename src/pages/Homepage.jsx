@@ -7,6 +7,7 @@ import { getAllProfiles } from "../services/postService";
 import { getFollowingCount } from "../services/profileService";
 import SuggestedProfile from "../components/SuggestedProfile";
 
+
 function Homepage() {
   const { user } = useAuth();
 
@@ -104,6 +105,7 @@ function Homepage() {
         <PostCard type={activeTab}></PostCard>
       </section>
 
+{/* if there's no user then do not show the who to follow posts  */}
 {user && (
   <div className="WhoToFollow">
     <h2>Who to follow</h2>
