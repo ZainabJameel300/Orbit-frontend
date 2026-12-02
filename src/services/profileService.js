@@ -20,6 +20,13 @@ export async function updateProfile(profileId, profileBody) {
     return response.data
 }
 
+export async function uploadProfileAsset(profileId, imageType, image) {
+    const formData = new FormData()
+    formData.append(`${imageType}Image`, image)
+    const response = await api.post(`/profile/${profileId}/${imageType}-image`, formData)
+    return response.data
+}
+
 export async function follow(profileId){
     const responce = await api.post(`/profile/${profileId}/follow`)
     return responce.data
