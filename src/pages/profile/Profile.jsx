@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useNavigate, useParams } from "react-router"
-import { updateProfile, getFollowersCount, getFollowingCount, getProfileById, follow, unfollow } from "../../services/profileService"
+import { updateProfile, getFollowersCount, getFollowingCount, getProfileById, follow, unfollow, uploadProfileAsset } from "../../services/profileService"
 import "../../styles/ProfilePage.css";
 import { useAuth } from "../../context/AuthContext"
 import { Link } from "react-router";
@@ -18,7 +18,9 @@ function Profile() {
     const [follwing, setfollwing] = useState(0)
     const [follwers, setfollwers] = useState(0)
     const [error, setError] = useState('');
+    const [imageUploadMessage, setImageUploadMessage] = useState('')
     const [formToggled, setFormToggled] = useState(false)
+    const [isUploadingImage, setIsUploadingImage] = useState(false)
     const [isFollowed, setIsFollowed] = useState(false)
     const [follwingCount, setfollwingCount] = useState(null)
     const [follwersCount, setfollwersCount] = useState(null)
@@ -51,6 +53,45 @@ function Profile() {
             setError(err.response?.data?.message || 'Unable to update profile')
         }
     }
+
+    async function handleImageChange(event, imageType) {
+        const input = event.currentTarget
+        const image = input.files?.[0]
+        if (!image || !user?._id) return
+
+        setError('')
+        setImageUploadMessage('')
+
+        if (!image.type.startsWith('image/')) {
+            setError('Please select an image file')
+            input.value = ''
+            return
+        }
+
+        if (image.size > 5 * 1024 * 1024) {
+            setError('Profile images must be 5 MB or smaller')
+            input.value = ''
+            return
+        }
+
+        setIsUploadingImage(true)
+        try {
+            const response = await uploadProfileAsset(user._id, imageType, image)
+            const imageField = `${imageType}Image`
+            setProfile(response)
+            setFormData((currentFormData) => ({
+                ...currentFormData,
+                [imageField]: response[imageField] ?? '',
+            }))
+            setImageUploadMessage(`${imageType === 'profile' ? 'Profile' : 'Cover'} image uploaded successfully.`)
+        } catch (err) {
+            setError(err.response?.data?.message || `Unable to upload ${imageType} image`)
+        } finally {
+            setIsUploadingImage(false)
+            input.value = ''
+        }
+    }
+
 
     async function handleFollow() {
         try {
@@ -172,6 +213,7 @@ function Profile() {
                             aria-labelledby="edit-profile-title"
                         >
                             {error && <p className="signin-error" role="alert">{error}</p>}
+                            {imageUploadMessage && <p role="status">{imageUploadMessage}</p>}
 
                             <div className="edit-card-header">
                                 <h2 id="edit-profile-title">Edit profile</h2>
@@ -209,35 +251,36 @@ function Profile() {
                             </div>
 
                             <div>
-                                <label htmlFor="profileImage">Profile Image</label>
+                                <label htmlFor="profileImage">Profile image</label>
                                 <input
-                                    type="profileImage"
+                                    type="file"
                                     id="profileImage"
-                                    name="profileImage"
-                                    autoComplete="profile-image"
-                                    value={formData.profileImage}
-                                    onChange={handleChange}
-                                    required
+                                    name="profile"
+                                    accept="image/*"
+                                    onChange={(event) => handleImageChange(event, 'profile')}
+                                    disabled={isUploadingImage}
                                 />
+                                {isUploadingImage && <p role="status">Uploading image...</p>}
                             </div>
 
                             <div>
                                 <label htmlFor="coverImage">Cover Image</label>
                                 <input
-                                    type="coverImage"
+                                    type="file"
                                     id="coverImage"
-                                    name="coverImage"
-                                    value={formData.coverImage}
-                                    onChange={handleChange}
+                                    name="cover"
+                                    accept="image/*"
+                                    onChange={(event) => handleImageChange(event, 'cover')}
+                                    disabled={isUploadingImage}
                                 />
                             </div>
-                            <button type="submit">Edit Profile</button>
+                            <button type="submit" disabled={isUploadingImage}>Edit Profile</button>
                         </form>
                     </div>
                     : null}
             </div>
             <div />
-            <div style={{ margin: "2em" }}>
+            <div className="profile-feed">
 
                 <div>
                     <ProfileContentNavigation
