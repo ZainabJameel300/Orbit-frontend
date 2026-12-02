@@ -7,13 +7,9 @@ function ProfileContentNavigation({ activeTab, onTabChange }) {
 
     return (
         <nav
+            className="profile-content-navigation"
             aria-label="Profile content"
             role="tablist"
-            style={{
-                display: "flex",
-                width: "min(100%, 28rem)",
-                borderBottom: "1px solid #eee7df"
-            }}
         >
             {tabs.map((tab) => (
                 <button
@@ -22,18 +18,7 @@ function ProfileContentNavigation({ activeTab, onTabChange }) {
                     role="tab"
                     aria-selected={activeTab === tab.id}
                     onClick={() => onTabChange(tab.id)}
-                    style={{
-                        flex: 1,
-                        padding: "0.55em 0.4em",
-                        border: "none",
-                        borderBottom: activeTab === tab.id ? "3px solid #371b17" : "3px solid transparent",
-                        background: "transparent",
-                        color: activeTab === tab.id ? "#371b17" : "#8a817d",
-                        fontFamily: "Inter, sans-serif",
-                        fontSize: "0.85rem",
-                        fontWeight: 600,
-                        cursor: "pointer"
-                    }}
+                    className="profile-content-tab"
                 >
                     {tab.label}
                 </button>

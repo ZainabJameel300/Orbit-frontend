@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
 import { Link } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import ProfileEmptyState from "./ProfileEmptyState";
 import { SkeletonWrapper } from "react-skeletonify";
 import "react-skeletonify/dist/index.css";
 import {
@@ -129,7 +130,13 @@ function ProfileBookMark() {
           }
         />
       ))}
-      {!isLoading && !error && posts.length === 0 && <p>No bookmarked posts yet.</p>}
+      {!isLoading && !error && posts.length === 0 && (
+        <ProfileEmptyState
+          icon={faBookmark}
+          title="No bookmarks yet"
+          description="Posts saved by this profile will appear here."
+        />
+      )}
     </div>
   </SkeletonWrapper>
 );
