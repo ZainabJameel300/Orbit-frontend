@@ -30,6 +30,11 @@ export async function getMyPosts(){
     return respone.data
 }
 
+export async function getPostsByUserId(userId){
+    const response = await api.get(`/post/user/${userId}`)
+    return response.data
+}
+
 export async function UpdatePost(postId,postBody){
     const respone = await api.put(`/post/${postId}`,postBody)
     return respone.data
