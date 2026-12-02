@@ -10,7 +10,6 @@ import SuggestedProfile from "../components/SuggestedProfile";
 
 function Homepage() {
   const { user } = useAuth();
-
   const [profile, setProfile] = useState([]);
   const [isDialogueOpen, setIsDialogueOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("all");
@@ -20,6 +19,7 @@ function Homepage() {
 
     const userId = user._id;
 
+    
     const response = await getAllProfiles();
     const following = await getFollowingCount(userId);
 
@@ -50,6 +50,8 @@ function Homepage() {
   useEffect(() => {
     loadProfiles();
   }, [user]);
+
+  
   return (
     <main className="HomePage-main">
       <section className="HomePage-content">
@@ -98,10 +100,12 @@ function Homepage() {
             Following
           </button>
         </div>
-
+         
+         <form>
         <div className="HomePage-search">
           <input type="text" placeholder="Search posts" />
         </div>
+        </form>
 
         <PostCard type={activeTab}></PostCard>
       </section>
