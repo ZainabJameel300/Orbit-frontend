@@ -15,16 +15,15 @@ function CreatePostDialog({ onClose }) {
 
     const [interests, setInterests] = useState([]);
 
-    useEffect(() => {
-        async function loadInterests() {
-            try {
-                const response = await getAllInterests();
-                setInterests(response);
-            } catch (err) {
-                console.log(err);
-            }
+    async function loadInterests() {
+        try {
+            const response = await getAllInterests();
+            setInterests(response);
+        } catch (err) {
+            console.log(err);
         }
-
+    }
+    useEffect(() => {
         loadInterests();
     }, []);
 
@@ -34,6 +33,12 @@ function CreatePostDialog({ onClose }) {
             [event.target.name]: event.target.value
         });
     }
+    function handleImage(event) {
+    setFormData({
+        ...formData,
+        image: event.target.files[0]
+    });
+}
 
     function handleInterest(interestId) {
         if (formData.interest.includes(interestId)) {
@@ -52,16 +57,30 @@ function CreatePostDialog({ onClose }) {
     }
 
     async function handleSubmit(event) {
-        event.preventDefault();
+    event.preventDefault();
 
-        try {
-            await createPost(formData);
-            navigate("/");
-            window.location.reload();
-        } catch (err) {
-            console.log(err);
+    try {
+        const data = new FormData();
+
+        data.append("content", formData.content);
+
+        if (formData.image) {
+            data.append("image", formData.image);
         }
+
+        formData.interest.forEach((interestId) => {
+            data.append("interest[]", interestId);
+        });
+
+        await createPost(data);
+
+        navigate("/");
+        window.location.reload();
+
+    } catch (err) {
+        console.log(err);
     }
+}
 
     return (
         <div className="create-post-overlay" onClick={onClose}>
@@ -99,15 +118,14 @@ function CreatePostDialog({ onClose }) {
                         required
                     />
 
-                    <label htmlFor="image">Image URL <span>(optional)</span></label>
+                    <label htmlFor="image">Upload Image <span>(optional)</span></label>
 
                     <input
-                        type="text"
+                        type="file"
                         name="image"
                         id="image"
-                        placeholder="Paste an image URL..."
-                        value={formData.image}
-                        onChange={handleChange}
+                        accept="image/*"
+                        onChange={handleImage}
                     />
 
                     <label>Choose your interests</label>

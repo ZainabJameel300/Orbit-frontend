@@ -1,0 +1,126 @@
+.suggested-profile {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--taupe);
+}
+
+.suggested-profile:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Profile link */
+.suggested-profile-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--mahogany);
+}
+
+.suggested-profile-person:hover h4 {
+  text-decoration: underline;
+}
+
+/* Profile image */
+.suggested-profile img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--taupe);
+}
+
+/* Profile information */
+.suggested-profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggested-profile-info h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mahogany);
+}
+
+.suggested-profile-info p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--chestnut);
+}
+
+.suggested-profile-info h4,
+.suggested-profile-info p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Follow button */
+.suggested-profile button {
+  background-color: var(--mahogany);
+  color: var(--ivory);
+  border: 1px solid var(--mahogany);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.suggested-profile .follow-button:hover {
+  background-color: #5A2D25;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Unfollow button */
+.suggested-profile .following-button {
+  background-color: transparent;
+  color: var(--mahogany);
+}
+
+.suggested-profile .following-button:hover {
+  background-color: var(--parchment);
+}
+
+.suggested-profile button:active {
+  transform: scale(0.97);
+}
+
+.suggested-profile button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.suggested-profile p[role="alert"] {
+  flex-basis: 100%;
+  color: #b91c1c;
+  font-size: 11px;
+  margin: 0;
+}
+.suggested-profile .suggested-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--taupe);
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--mahogany);
+  color: var(--ivory);
+  font-size: 14px;
+  font-weight: 600;
+}
