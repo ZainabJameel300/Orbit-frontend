@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { getAllProfiles } from "../services/postService";
 import { getFollowingCount } from "../services/profileService";
+import { getAllPosts, getForYouPosts, getFollowingsPosts } from "../services/postService";
 import SuggestedProfile from "../components/SuggestedProfile";
 
 
@@ -12,6 +13,7 @@ function Homepage() {
   const { user } = useAuth();
   const [profile, setProfile] = useState([]);
   const [isDialogueOpen, setIsDialogueOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState("all");
 
   async function loadProfiles() {
@@ -50,6 +52,11 @@ function Homepage() {
   useEffect(() => {
     loadProfiles();
   }, [user]);
+
+  function handleSearch(event) {
+    event.preventDefault();
+    setSearch(event.target.content.value);
+}
 
   
   return (
@@ -101,13 +108,17 @@ function Homepage() {
           </button>
         </div>
          
-         <form>
+        <form onSubmit={handleSearch}>
         <div className="HomePage-search">
-          <input type="text" placeholder="Search posts" />
+        <input
+            type="text"
+            name="content"
+            placeholder="Search posts"
+        />
         </div>
         </form>
 
-        <PostCard type={activeTab}></PostCard>
+        <PostCard type={activeTab} search={search}></PostCard>
       </section>
 
 {/* if there's no user then do not show the who to follow posts  */}
