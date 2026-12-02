@@ -22,6 +22,7 @@ import {
 import { getPostLikes, createLike, deleteLike } from "../services/likeService";
 import { getPostComments } from "../services/commentService";
 import { useAuth } from "../context/AuthContext";
+import ProfileEmptyState from "./ProfileEmptyState";
 import "../styles/PostCard.css";
 
 // function to convert the date
@@ -121,7 +122,13 @@ function ProfilePost() {
           isBookmarked={bookmarkedPosts.includes(onePost._id)}
         />
       ))}
-      {!isLoading && !error && posts.length === 0 && <p>No posts yet.</p>}
+      {!isLoading && !error && posts.length === 0 && (
+        <ProfileEmptyState
+          icon={faComment}
+          title="No posts yet"
+          description="Posts shared on this profile will appear here."
+        />
+      )}
     </div>
   </SkeletonWrapper>
 );

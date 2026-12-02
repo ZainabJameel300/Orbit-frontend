@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
 import { follow, getFollowersCount, getFollowingCount, unfollow } from "../../services/profileService"
 import FollowNavigation from "../../components/FollowNavigation"
+import FollowListSkeleton from "../../components/FollowListSkeleton"
 import "../../styles/ProfilePage.css";
 
 function FollowingRow({ oneProfile }) {
@@ -55,10 +56,13 @@ function Follow() {
     const [profiles, setProfiles] = useState([])
     const [followersCount, setFollowersCount] = useState(0)
     const [error, setError] = useState("")
+    const [isLoading, setIsLoading] = useState(true)
     const { profileId } = useParams()
 
     useEffect(() => {
         async function loadProfiles() {
+            setIsLoading(true)
+            setError("")
             try {
                 const [following, followers] = await Promise.all([
                     getFollowingCount(profileId),
@@ -69,10 +73,16 @@ function Follow() {
                 setError("")
             } catch (err) {
                 setError(err.response?.data?.message || "Unable to load profiles")
+            } finally {
+                setIsLoading(false)
             }
         }
 
-        if (profileId) loadProfiles()
+        if (profileId) {
+            loadProfiles()
+        } else {
+            setIsLoading(false)
+        }
     }, [profileId])
 
     return (
@@ -83,11 +93,17 @@ function Follow() {
                 followersCount={followersCount}
                 followingCount={profiles.length}
             />
-            <div style={{ margin: "1em" }}>
-            {error && <p role="alert">{error}</p>}
-            {profiles.map((oneProfile) => (
-                <FollowingRow key={oneProfile._id} oneProfile={oneProfile} />
-            ))}
+            <div className="profile-follow-list">
+                {isLoading ? (
+                    <FollowListSkeleton label="following" />
+                ) : (
+                    <>
+                        {error && <p role="alert">{error}</p>}
+                        {profiles.map((oneProfile) => (
+                            <FollowingRow key={oneProfile._id} oneProfile={oneProfile} />
+                        ))}
+                    </>
+                )}
             </div>
         </>
     )

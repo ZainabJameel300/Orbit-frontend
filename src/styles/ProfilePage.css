@@ -5,7 +5,7 @@ h3 {
 
 .profile-page {
     margin: 2em;
-    background: #faf8f5;
+    background: var(--ivory);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     border-radius: 15px;
 }
@@ -82,6 +82,83 @@ h3 {
 
 .profile-stat {
     font-weight: 600;
+}
+
+.profile-stat,
+.profile-name {
+    color: var(--mahogany);
+}
+
+.profile-feed {
+    margin: 2em;
+}
+
+.profile-empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 1.5rem auto;
+    padding: clamp(2rem, 7vw, 3.5rem) 1.5rem;
+    border: 1px solid var(--taupe);
+    border-radius: 16px;
+    background: var(--ivory);
+    color: var(--mahogany);
+    text-align: center;
+}
+
+.profile-empty-icon {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--parchment);
+    color: var(--chestnut);
+    font-size: 1.35rem;
+}
+
+.profile-empty-state h2,
+.profile-empty-state p {
+    margin: 0;
+}
+
+.profile-empty-state h2 {
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.profile-empty-state p {
+    max-width: 28rem;
+    color: #7a6863;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.profile-content-navigation {
+    display: flex;
+    width: min(100%, 28rem);
+    border-bottom: 1px solid #eee7df;
+}
+
+.profile-content-tab {
+    flex: 1;
+    padding: 0.55em 0.4em;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #8a817d;
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-content-tab[aria-selected="true"] {
+    border-bottom-color: var(--mahogany);
+    color: var(--mahogany);
 }
 
 .button {
@@ -212,7 +289,8 @@ h3 {
 }
 
 #follow {
-  
+    background-color: var(--taupe);
+    color: var(--mahogany);
 }
 
 .following-row {
@@ -224,7 +302,7 @@ h3 {
   margin-top: 1.25em;
   padding: 0.75em 1.25em;
   box-sizing: border-box;
-  background: #fff;
+  background: var(--ivory);
   border: 1px solid #eee7df;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(55, 27, 23, 0.04);
@@ -255,7 +333,7 @@ h3 {
 .following-name,
 .following-username {
   margin: 0;
-  color: #371b17;
+  color: var(--mahogany);
   font-family: Inter, sans-serif;
 }
 
@@ -282,4 +360,188 @@ h3 {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+}
+
+.profile-follow-list {
+    margin: 1em;
+}
+
+.follow-navigation {
+    width: min(32rem, calc(100% - 2em));
+    margin: 1em;
+}
+
+.follow-navigation-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.25em 0.25em 0.75em;
+}
+
+.follow-navigation-back {
+    color: var(--mahogany);
+    font-size: 1.5rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.follow-navigation-title {
+    margin: 0;
+    color: var(--mahogany);
+    font-family: var(--font-primary);
+    font-size: 1.25rem;
+}
+
+.follow-navigation-tabs {
+    display: flex;
+    border-bottom: 1px solid #eee7df;
+}
+
+.follow-navigation-tab {
+    flex: 1;
+    padding: 0.6em 0.25em;
+    border-bottom: 3px solid transparent;
+    color: #8a817d;
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.follow-navigation-tab[aria-current="page"] {
+    border-bottom-color: var(--mahogany);
+    color: var(--mahogany);
+}
+
+:root[data-theme="dark"] :is(.profile-page, .profile-follow-list, .profile-feed) {
+    color-scheme: dark;
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .profile-page {
+    background-color: var(--dark-surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="dark"] .profile-page :is(.profile-name, .profile-username, .profile-bio, .profile-stat) {
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .profile-image {
+    background-color: var(--dark-surface);
+    border-color: var(--dark-surface);
+}
+
+:root[data-theme="dark"] .profile-page .button {
+    background-color: var(--dark-accent);
+    color: var(--dark-page);
+}
+
+:root[data-theme="dark"] .profile-page .button:hover {
+    background-color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .profile-page #follow {
+    background-color: var(--dark-active);
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .edit-card {
+    background-color: var(--dark-surface);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .edit-card :is(.edit-card-header h2, .edit-card-close) {
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .edit-card input {
+    background-color: var(--dark-page);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .edit-card button:not(.edit-card-close) {
+    background-color: var(--dark-accent);
+    color: var(--dark-page);
+}
+
+:root[data-theme="dark"] .edit-card button:not(.edit-card-close):hover {
+    background-color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .edit-card .edit-card-close {
+    border-color: var(--dark-border);
+}
+
+:root[data-theme="dark"] .edit-card .edit-card-close:hover {
+    background-color: var(--dark-active);
+}
+
+:root[data-theme="dark"] :is(.profile-content-navigation, .follow-navigation-tabs) {
+    border-color: var(--dark-border);
+}
+
+:root[data-theme="dark"] :is(.profile-content-tab, .follow-navigation-tab) {
+    color: var(--dark-muted);
+}
+
+:root[data-theme="dark"] :is(.profile-content-tab[aria-selected="true"], .follow-navigation-tab[aria-current="page"]) {
+    border-bottom-color: var(--dark-accent);
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] :is(.follow-navigation-title, .follow-navigation-back) {
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .following-row {
+    background-color: var(--dark-surface);
+    border-color: var(--dark-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] .following-row :is(.following-name, .following-username) {
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .following-row .button {
+    background-color: var(--dark-accent);
+    color: var(--dark-page);
+}
+
+:root[data-theme="dark"] .following-row .button#follow {
+    background-color: var(--dark-active);
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .profile-feed .main-container {
+    background-color: var(--dark-surface);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .profile-feed :is(.post-author h4, .post-content p, .post-action, .comment-item) {
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .profile-feed .post-author span {
+    color: var(--dark-muted);
+}
+
+:root[data-theme="dark"] .profile-empty-state {
+    border-color: var(--dark-border);
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+:root[data-theme="dark"] .profile-empty-icon {
+    background-color: var(--dark-active);
+    color: var(--dark-accent);
+}
+
+:root[data-theme="dark"] .profile-empty-state p {
+    color: var(--dark-muted);
 }

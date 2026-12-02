@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
 import { follow, getFollowersCount, getFollowingCount, unfollow } from "../../services/profileService"
 import FollowNavigation from "../../components/FollowNavigation"
+import FollowListSkeleton from "../../components/FollowListSkeleton"
 import { useAuth } from "../../context/AuthContext"
 import "../../styles/ProfilePage.css";
 
@@ -53,11 +54,14 @@ function Followers() {
     const [followingIds, setFollowingIds] = useState([])
     const [followingCount, setFollowingCount] = useState(0)
     const [error, setError] = useState("")
+    const [isLoading, setIsLoading] = useState(true)
     const { profileId } = useParams()
     const { user } = useAuth()
 
     useEffect(() => {
         async function loadProfiles() {
+            setIsLoading(true)
+            setError("")
             try {
                 const [followers, profileFollowing, viewerFollowing] = await Promise.all([
                     getFollowersCount(profileId),
@@ -72,10 +76,16 @@ function Followers() {
                 setError("")
             } catch (err) {
                 setError(err.response?.data?.message || "Unable to load followers")
+            } finally {
+                setIsLoading(false)
             }
         }
 
-        if (profileId) loadProfiles()
+        if (profileId) {
+            loadProfiles()
+        } else {
+            setIsLoading(false)
+        }
     }, [profileId, user?._id])
 
     return (
@@ -86,17 +96,22 @@ function Followers() {
                 followersCount={profiles.length}
                 followingCount={followingCount}
             />
-            <div style={{ margin: "1em" }}>
-            {error && <p role="alert">{error}</p>}
-            {profiles.map((oneProfile) => (
-                
-                <FollowerRow
-                    key={oneProfile._id}
-                    oneProfile={oneProfile}
-                    isFollowing={followingIds.includes(String(oneProfile.user._id))}
-                    currentUserId={String(user?._id ?? "")}
-                />
-            ))}
+            <div className="profile-follow-list">
+                {isLoading ? (
+                    <FollowListSkeleton label="followers" />
+                ) : (
+                    <>
+                        {error && <p role="alert">{error}</p>}
+                        {profiles.map((oneProfile) => (
+                            <FollowerRow
+                                key={oneProfile._id}
+                                oneProfile={oneProfile}
+                                isFollowing={followingIds.includes(String(oneProfile.user._id))}
+                                currentUserId={String(user?._id ?? "")}
+                            />
+                        ))}
+                    </>
+                )}
             </div>
         </>
     )
