@@ -11,18 +11,16 @@ function EditPostDialog({ postId, onClose }) {
     });
 
     const [interests, setInterests] = useState([]);
-    const [existingImage, setExistingImage] = useState("");
 
-    async function loadPost() {
-        const response = await getPostById(postId);
+   async function loadPost() {
+    const response = await getPostById(postId);
 
-        setFormData({
-            content: response.content,
-            image: response.image || "",
-            interest: response.interest.map(interest => interest._id)
-        });
-          setExistingImage(response.image);
-    }
+    setFormData({
+        content: response.content,
+        image: "",
+        interest: response.interest.map(interest => interest._id)
+    });
+}
 
     async function loadInterests() {
         const response = await getAllInterests();
@@ -124,24 +122,16 @@ function EditPostDialog({ postId, onClose }) {
                     />
 
                     <label htmlFor="image">
-                        Upload Image <span>(optional)</span>
-                    </label>
+                   Upload Image <span>(optional)</span>
+                  </label>
 
-                    {existingImage && (
-                    <img
-                   src={existingImage}
-                  alt="Current post image"
-                  className="existing-post-image"
+                   <input
+                  type="file"
+                  name="image"
+                  id="image"
+                  accept="image/*"
+                  onChange={handleImage}
                    />
-                     )}
-
-                    <input
-                        type="file"
-                        name="image"
-                        id="image"
-                        accept="image/*"
-                        onChange={handleImage}
-                    />
 
                     <label>Choose your interests</label>
 
