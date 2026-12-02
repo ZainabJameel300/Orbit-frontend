@@ -53,7 +53,7 @@ function InterestsPage() {
 
     try {
       await api.put(`/profile/${user._id}`, { interests: selectedIds });
-      navigate("/dashboard", { replace: true });
+      navigate("/", { replace: true });
     } catch {
       setError("Could not save your interests. Try again.");
       setSaving(false);
