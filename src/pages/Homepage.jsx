@@ -98,8 +98,9 @@ function Homepage() {
             Following
           </button>
         </div>
+
         <div className="HomePage-search">
-          <input type="text" placeholder="Search people, posts, and ideas..." />
+          <input type="text" placeholder="Search posts" />
         </div>
 
         <PostCard type={activeTab}></PostCard>
