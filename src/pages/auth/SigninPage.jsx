@@ -5,7 +5,7 @@ import "../../styles/SigninPage.css";
 import { signIn } from '../../services/authService';
 import { useAuth } from '../../context/AuthContext';
 
-const SignInForm = ({ }) => {
+const SignInForm = () => {
   const { setUser } = useAuth()
   const navigate = useNavigate();
   const [error, setError] = useState('');
@@ -23,7 +23,7 @@ const SignInForm = ({ }) => {
       const signedInUser = await signIn(formData);
 
       setUser(signedInUser);
-      navigate('/dashboard');
+      navigate('/', { replace: true });
     } catch (err) {
       console.log(`Error: ${err}`)
       setError(err?.response?.data?.message);
@@ -65,6 +65,10 @@ const SignInForm = ({ }) => {
             required
           />
         </div>
+
+        <p className="signin-footer">
+          <Link to="/forgot-password">Forgot password?</Link>
+        </p>
 
         <button type="submit">Sign in</button>
 
