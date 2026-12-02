@@ -15,6 +15,12 @@
     margin-top: 15px;
 }
 
+.profile-activity-post {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
 
 .post-header {
     display: flex;
