@@ -32,6 +32,7 @@ function App() {
   return (
     <div className={showNavbar ? "app-layout" : undefined}>
       {showNavbar && <Navbar />}
+      {/* Changing the key remounts the page content and replays its entrance animation. */}
       <div key={pathname} className="app-content">
         <Routes>
           <Route path="/interests" element={<ProtectedRoute><InterestsPage /></ProtectedRoute>} />
