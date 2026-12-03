@@ -22,6 +22,7 @@ function AdminTotalsChart({ users, posts, interests }) {
       },
     });
 
+    // Clean up the chart when this component unmounts or the totals change.
     return () => chart.destroy();
   }, [users, posts, interests]);
 

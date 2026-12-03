@@ -19,6 +19,7 @@ export function AuthProvider({ children }) {
       }
 
       try {
+        // Restore the user after a refresh by checking the saved token with /auth/me.
         const user = await getCurrentUser();
 
         setUser(user);

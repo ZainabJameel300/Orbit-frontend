@@ -12,6 +12,7 @@ function Navbar() {
 
   useEffect(() => {
     const theme = isDark ? "dark" : "light";
+    // CSS reads data-theme, and local storage keeps the choice after refresh.
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("orbit-theme", theme);
   }, [isDark]);
