@@ -25,10 +25,12 @@ function Homepage() {
     const response = await getAllProfiles();
     const following = await getFollowingCount(userId);
 
+    //this exctarcts the user ids of the people the logged in user follows
     const followingIds = following.map(
       (account) => account.following._id
     );
-
+    
+    //then we create a const that saved the filtered profiles (removing the user's account and accounts he already follows)
     const filteredProfiles = response.filter(
       (account) =>
         account._id !== userId &&
