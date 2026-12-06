@@ -40,6 +40,7 @@ function Signup() {
     }
 
     try {
+      // Sign in before opening Interests because its API requests require a token.
       const signedInUser = await signIn({ email, password });
       setUser(signedInUser);
       navigate("/interests", { replace: true });

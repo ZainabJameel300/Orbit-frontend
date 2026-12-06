@@ -52,6 +52,7 @@ function InterestsPage() {
     setSaving(true);
 
     try {
+      // Save topic IDs on the profile so the For You feed can use them.
       await api.put(`/profile/${user._id}`, { interests: selectedIds });
       navigate("/", { replace: true });
     } catch {
